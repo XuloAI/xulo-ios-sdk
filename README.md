@@ -18,7 +18,7 @@ In Xcode, choose File → Add Package Dependencies and enter:
 https://github.com/XuloAI/xulo-ios-sdk
 ```
 
-Pin exact version 0.2.0.
+Pin exact version 0.2.1.
 
 Add the products to these targets:
 
@@ -134,7 +134,11 @@ The card in the panel has to be approved, and its trigger has to match that name
 
 ## Version
 
-`Xulo.sdkVersion` is `"0.2.0"`.
+`Xulo.sdkVersion` is `"0.2.1"`.
+
+## 0.2.1
+
+Patch for 0.2.0. The XuloExtension module interface no longer imports XuloCore. Host apps that added a XuloCore stub so 0.2.0 would compile should remove that stub.
 
 ## 0.2.0
 

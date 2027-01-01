@@ -13,13 +13,13 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "Xulo",
-            url: "https://github.com/XuloAI/xulo-ios-sdk/releases/download/0.2.0/Xulo.xcframework.zip",
-            checksum: "a28df0018331ee8d5515baf3ea448d1009ba939f346b184e3dfba2e9cb27b70e"
+            url: "https://github.com/XuloAI/xulo-ios-sdk/releases/download/0.2.1/Xulo.xcframework.zip",
+            checksum: "4d55c1142a194bcae52746d07663935c31087c3c4bc60ad584ff1b4f3e030bea"
         ),
         .binaryTarget(
             name: "XuloExtension",
-            url: "https://github.com/XuloAI/xulo-ios-sdk/releases/download/0.2.0/XuloExtension.xcframework.zip",
-            checksum: "2e7a8a5e660ef6b4457af6d9568d78467144c955b3c9ad1175c8817d9b5621d9"
+            url: "https://github.com/XuloAI/xulo-ios-sdk/releases/download/0.2.1/XuloExtension.xcframework.zip",
+            checksum: "1c0ff8f9211aba637bf35ad6109ae7e1b4cfe86ad95db5af459bba982854f03a"
         ),
     ]
 )
