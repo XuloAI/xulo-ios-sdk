@@ -18,7 +18,7 @@ In Xcode, choose File → Add Package Dependencies and enter:
 https://github.com/XuloAI/xulo-ios-sdk
 ```
 
-Use version 0.1.6, up to the next major version.
+Pin exact version 0.2.0.
 
 Add the products to these targets:
 
@@ -33,7 +33,7 @@ Do not add `Xulo` to either extension.
 
 Turn on the Push Notifications capability for the app.
 
-Create one App Group and add it to the app and both extensions. On each of those three targets, set the Info.plist key `XuloAppGroup` to that group id.
+Create one App Group and add it to the app and both extensions. On each of those three targets, set the Info.plist key `XuloAppGroup` to that group id. The notification service extension uses that group to store a confirmed delivery receipt until the app uploads it.
 
 ```swift
 import Xulo
@@ -48,7 +48,7 @@ Xulo.start(appId: "YOUR_APP_ID")
 
 ## Push
 
-Ask for permission, then pass Apple’s token through. Forward the tap as well.
+Ask for permission, then pass Apple’s token through. Open capture is automatic through the notification-center delegate proxy. Keep the manual `Xulo.didReceive` call for tap routing. A second report of the same tap is ignored.
 
 ```swift
 Xulo.requestPushPermission { granted in
@@ -134,4 +134,8 @@ The card in the panel has to be approved, and its trigger has to match that name
 
 ## Version
 
-`Xulo.sdkVersion` is `"0.1.6"`.
+`Xulo.sdkVersion` is `"0.2.0"`.
+
+## 0.2.0
+
+A tap is recorded automatically. The notification service extension records a confirmed delivery receipt in the App Group. Add the App Group to the app and NSE targets and set `XuloAppGroup` in both Info.plists. The NSE target links `XuloExtension` and subclasses `XuloNotificationService`. Keep the manual `Xulo.didReceive` call for tap routing. Duplicate reports are ignored.
